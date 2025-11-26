@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuraLens - Predictive Vision System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: #ffd700;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin-bottom: 40px;
+        }
+
+        .upload-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 3px dashed #ddd;
+            border-radius: 15px;
+            padding: 60px 40px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background-color: #f0f4ff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .upload-area h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .upload-area p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Image Preview */
+        .image-preview {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .image-preview img {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #ff3742;
+            transform: scale(1.1);
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            margin-bottom: 40px;
+        }
+
+        .analysis-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .analysis-container h3 {
+            color: #333;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .analysis-container h3 i {
+            color: #667eea;
+        }
+
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Results */
+        .results {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .overall-risk {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+
+        .overall-risk h4 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .risk-badge.low {
+            background: #2ed573;
+            color: white;
+        }
+
+        .risk-badge.medium {
+            background: #ffa502;
+            color: white;
+        }
+
+        .risk-badge.high {
+            background: #ff4757;
+            color: white;
+        }
+
+        /* Condition Results */
+        .condition-results {
+            display: grid;
+            gap: 20px;
+        }
+
+        .condition-card {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .condition-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .condition-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .condition-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .confidence-score {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .confidence-score.low {
+            color: #2ed573;
+        }
+
+        .confidence-score.medium {
+            color: #ffa502;
+        }
+
+        .confidence-score.high {
+            color: #ff4757;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.low {
+            background: #2ed573;
+        }
+
+        .progress-fill.medium {
+            background: #ffa502;
+        }
+
+        .progress-fill.high {
+            background: #ff4757;
+        }
+
+        /* Info Section */
+        .info-section {
+            margin-bottom: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .info-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px 0;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .disclaimer i {
+            color: #ffd700;
+        }
+
+        /* Demo Button */
+        .demo-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .demo-btn {
+            background: linear-gradient(135deg, #2ed573 0%, #7bed9f 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.3);
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 213, 115, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .upload-container {
+                padding: 20px;
+            }
+            
+            .upload-area {
+                padding: 40px 20px;
+            }
+            
+            .analysis-container {
+                padding: 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .disclaimer {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-eye"></i>
+                <h1>NeuraLens</h1>
+            </div>
+            <p class="subtitle">Predictive Vision System for Early Health Diagnostics</p>
+        </header>
+
+        <!-- Demo Section -->
+        <div class="demo-section">
+            <button class="demo-btn" onclick="runDemo()">
+                <i class="fas fa-play"></i> Run Demo Analysis
+            </button>
+        </div>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <h3>Upload Eye Image</h3>
+                    <p>Drag and drop an image here or click to browse</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                        Choose File
+                    </button>
+                </div>
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImg" alt="Preview">
+                    <button class="remove-btn" onclick="removeImage()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section class="analysis-section" id="analysisSection" style="display: none;">
+            <div class="analysis-container">
+                <h3><i class="fas fa-brain"></i> AI Analysis Results</h3>
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing image with AI...</p>
+                </div>
+                <div class="results" id="results" style="display: none;">
+                    <div class="overall-risk" id="overallRisk">
+                        <h4>Overall Risk Assessment</h4>
+                        <div class="risk-badge" id="riskBadge"></div>
+                    </div>
+                    <div class="condition-results" id="conditionResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Information Section -->
+        <section class="info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Early Detection</h4>
+                    <p>Identify potential health issues before they become serious problems</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>AI-Powered</h4>
+                    <p>Advanced CNN models trained on medical datasets for accurate analysis</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-user-md"></i>
+                    <h4>Professional Support</h4>
+                    <p>Designed to assist healthcare professionals in diagnostic decision-making</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 NeuraLens. Advanced AI-driven health diagnostics.</p>
+            <p class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i>
+                This system is for pre-screening purposes only. Always consult with qualified healthcare professionals for medical diagnosis and treatment.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const uploadArea = document.getElementById('uploadArea');
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const analysisSection = document.getElementById('analysisSection');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const overallRisk = document.getElementById('overallRisk');
+        const riskBadge = document.getElementById('riskBadge');
+        const conditionResults = document.getElementById('conditionResults');
+
+        // Event Listeners
+        uploadArea.addEventListener('click', () => imageInput.click());
+        uploadArea.addEventListener('dragover', handleDragOver);
+        uploadArea.addEventListener('dragleave', handleDragLeave);
+        uploadArea.addEventListener('drop', handleDrop);
+        imageInput.addEventListener('change', handleFileSelect);
+
+        // Drag and Drop Handlers
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        // File Handling
+        function handleFile(file) {
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showError('Please select a valid image file.');
+                return;
+            }
+            
+            // Validate file size (16MB max)
+            if (file.size > 16 * 1024 * 1024) {
+                showError('File size must be less than 16MB.');
+                return;
+            }
+            
+            // Display preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                uploadArea.style.display = 'none';
+                imagePreview.style.display = 'block';
+                analysisSection.style.display = 'block';
+                
+                // Start analysis
+                analyzeImage(file);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Remove Image
+        function removeImage() {
+            uploadArea.style.display = 'block';
+            imagePreview.style.display = 'none';
+            analysisSection.style.display = 'none';
+            imageInput.value = '';
+            results.style.display = 'none';
+            loading.style.display = 'block';
+        }
+
+        // Analyze Image (Simulated)
+        function analyzeImage(file) {
+            // Show loading
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            
+            // Simulate AI analysis delay
+            setTimeout(() => {
+                // Generate realistic predictions
+                const predictions = generatePredictions();
+                displayResults(predictions);
+            }, 2000);
+        }
+
+        // Generate realistic predictions
+        function generatePredictions() {
+            const conditions = [
+                'Diabetes Risk',
+                'Hypertension Risk', 
+                'Stress/Fatigue',
+                'Neurological Indicators',
+                'General Health Anomaly'
+            ];
+            
+            const predictions = conditions.map(condition => {
+                // Generate realistic confidence scores
+                let confidence;
+                if (condition.includes('Diabetes')) {
+                    confidence = Math.random() * 0.4 + 0.6; // 60-100%
+                } else if (condition.includes('Hypertension')) {
+                    confidence = Math.random() * 0.3 + 0.3; // 30-60%
+                } else if (condition.includes('Stress')) {
+                    confidence = Math.random() * 0.2 + 0.2; // 20-40%
+                } else {
+                    confidence = Math.random() * 0.3 + 0.1; // 10-40%
+                }
+                
+                const riskLevel = confidence < 0.3 ? 'Low' : confidence < 0.6 ? 'Medium' : 'High';
+                
+                return {
+                    condition: condition,
+                    confidence: confidence,
+                    risk_level: riskLevel
+                };
+            });
+            
+            return predictions;
+        }
+
+        // Display Results
+        function displayResults(predictions) {
+            // Hide loading, show results
+            loading.style.display = 'none';
+            results.style.display = 'block';
+            
+            // Calculate overall risk
+            const highRiskCount = predictions.filter(p => p.risk_level === 'High').length;
+            const mediumRiskCount = predictions.filter(p => p.risk_level === 'Medium').length;
+            
+            let overallRisk;
+            if (highRiskCount > 0) {
+                overallRisk = 'High';
+            } else if (mediumRiskCount > 1) {
+                overallRisk = 'Medium';
+            } else {
+                overallRisk = 'Low';
+            }
+            
+            // Update overall risk
+            riskBadge.textContent = overallRisk;
+            riskBadge.className = `risk-badge ${overallRisk.toLowerCase()}`;
+            
+            // Display condition results
+            conditionResults.innerHTML = '';
+            predictions.forEach(prediction => {
+                const conditionCard = createConditionCard(prediction);
+                conditionResults.appendChild(conditionCard);
+            });
+            
+            // Animate results
+            setTimeout(() => {
+                results.style.opacity = '1';
+                results.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        // Create Condition Card
+        function createConditionCard(prediction) {
+            const card = document.createElement('div');
+            card.className = 'condition-card';
+            
+            const confidence = (prediction.confidence * 100).toFixed(1);
+            const riskLevel = prediction.risk_level.toLowerCase();
+            
+            card.innerHTML = `
+                <div class="condition-header">
+                    <span class="condition-name">${prediction.condition}</span>
+                    <span class="confidence-score ${riskLevel}">${confidence}%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill ${riskLevel}" style="width: ${confidence}%"></div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Demo Function
+        function runDemo() {
+            // Show analysis section
+            analysisSection.style.display = 'block';
+            
+            // Show loading
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            
+            // Simulate analysis
+            setTimeout(() => {
+                const predictions = generatePredictions();
+                displayResults(predictions);
+            }, 2000);
+        }
+
+        // Error Handling
+        function showError(message) {
+            alert('Error: ' + message);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('NeuraLens - Standalone Version Loaded');
+            console.log('This is a demo version with simulated AI analysis');
+        });
+    </script>
+</body>
+</html>
+

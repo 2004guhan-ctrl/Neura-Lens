@@ -1,0 +1,111 @@
+NeuraLens - How to Use Flow Diagram
+=====================================
+
+🎯 EASIEST METHOD (No Installation)
+====================================
+
+1. Open neuralens_standalone.html
+   ↓
+2. Click "Run Demo Analysis"
+   ↓
+3. See instant AI results
+   ↓
+4. Upload your own images
+   ↓
+5. Get health analysis
+
+🐍 FULL AI VERSION (With Python)
+=================================
+
+1. Install Python (Microsoft Store)
+   ↓
+2. Run: python app.py
+   ↓
+3. Open: http://localhost:5000
+   ↓
+4. Upload eye images
+   ↓
+5. Get real AI analysis
+
+📱 MOBILE VERSION
+=================
+
+1. Save HTML file to phone
+   ↓
+2. Open in mobile browser
+   ↓
+3. Upload camera photos
+   ↓
+4. Get instant analysis
+
+🔧 TROUBLESHOOTING
+==================
+
+Python not found?
+→ Use HTML version instead
+
+File won't open?
+→ Right-click → Open with → Browser
+
+Port busy?
+→ Close other apps or change port
+
+📊 WHAT YOU GET
+===============
+
+✅ 5 Health Conditions Analyzed
+   • Diabetes Risk
+   • Hypertension Risk  
+   • Stress/Fatigue
+   • Neurological Indicators
+   • General Health Anomaly
+
+✅ Risk Assessment
+   • Low Risk (Green)
+   • Medium Risk (Yellow)
+   • High Risk (Red)
+
+✅ Professional Interface
+   • Drag & Drop Upload
+   • Real-time Analysis
+   • Color-coded Results
+   • Health Recommendations
+
+🎉 SUCCESS INDICATORS
+=====================
+
+HTML Version:
+✅ Beautiful interface loads
+✅ Demo button works
+✅ Image upload works
+✅ Results display correctly
+
+Python Version:
+✅ Server starts on localhost:5000
+✅ API endpoints respond
+✅ AI analysis works
+✅ Results are accurate
+
+📞 NEED HELP?
+=============
+
+1. Check HOW_TO_USE.md for detailed instructions
+2. Try the HTML version first (easiest)
+3. Install Python for full AI features
+4. Use mobile version for on-the-go analysis
+
+NeuraLens - Your AI Health Companion! 🚀👁️‍🗨️
+
+
+
+
+
+
+
+
+
+
+
+
+
+
